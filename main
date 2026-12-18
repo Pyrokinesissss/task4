@@ -1,0 +1,160 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Book {
+    private String title;
+    private String author;
+    private int pages;
+    private boolean isRead;
+
+    public Book(String title, String author, int pages, boolean isRead) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.isRead = isRead;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public int getPages() {
+        return pages;
+    }
+
+    public boolean isRead() {
+        return isRead;
+    }
+
+    public void setRead(boolean isRead) {
+        this.isRead = isRead;
+    }
+
+    public String describe() {
+        return "Книга: " + title + " автор " + author + ", " + pages +
+               " стр., прочитана: " + isRead;
+    }
+}
+
+class Reader {
+    private String name;
+    private String favoriteGenre;
+    private Book lastBook;
+
+    public Reader(String name, String favoriteGenre) {
+        this.name = name;
+        this.favoriteGenre = favoriteGenre;
+        this.lastBook = null;
+    }
+
+    public void readBook(Book book) {
+        this.lastBook = book;
+        book.setRead(true);
+    }
+
+    public String getLastBookInfo() {
+        if (lastBook == null) {
+            return "Пока ничего не читал";
+        }
+        return lastBook.describe();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getFavoriteGenre() {
+        return favoriteGenre;
+    }
+}
+
+class Library {
+    private List<Book> books = new ArrayList<>();
+
+    public void addBook(Book book) {
+        books.add(book);
+    }
+
+    public List<Book> findByAuthor(String author) {
+        List<Book> result = new ArrayList<>();
+        for (Book b : books) {
+            if (b.getAuthor().equals(author)) {
+                result.add(b);
+            }
+        }
+        return result;
+    }
+
+    public int getTotalPages() {
+        int total = 0;
+        for (Book b : books) {
+            total += b.getPages();
+        }
+        return total;
+    }
+
+    public List<Book> getUnreadBooks() {
+        List<Book> unread = new ArrayList<>();
+        for (Book b : books) {
+            if (!b.isRead()) {
+                unread.add(b);
+            }
+        }
+        return unread;
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        Book b1 = new Book("1984", "Джордж Оруэлл", 328, true);
+        Book b2 = new Book("Мастер и Маргарита", "Михаил Булгаков", 480, false);
+        Book b3 = new Book("Преступление и наказание", "Фёдор Достоевский", 672, true);
+
+        System.out.println(b1.describe());
+        System.out.println(b2.describe());
+        System.out.println(b3.describe());
+
+        Reader r1 = new Reader("Иван", "Фантастика");
+        Reader r2 = new Reader("Мария", "Классика");
+
+        Book rb1 = new Book("1984", "Джордж Оруэлл", 328, false);
+        Book rb2 = new Book("Гарри Поттер", "Джоан Роулинг", 500, false);
+        Book rb3 = new Book("Мастер и Маргарита", "Михаил Булгаков", 480, false);
+
+        r1.readBook(rb1);
+        r1.readBook(rb2);
+        r2.readBook(rb3);
+
+        System.out.println("Читатель " + r1.getName() + ":");
+        System.out.println("  Последняя книга: " + r1.getLastBookInfo());
+
+        System.out.println("Читатель " + r2.getName() + ":");
+        System.out.println("  Последняя книга: " + r2.getLastBookInfo());
+
+        Library library = new Library();
+
+        library.addBook(new Book("1984", "Джордж Оруэлл", 328, true));
+        library.addBook(new Book("Скотный двор", "Джордж Оруэлл", 120, false));
+        library.addBook(new Book("Мастер и Маргарита", "Михаил Булгаков", 480, false));
+        library.addBook(new Book("Собачье сердце", "Михаил Булгаков", 160, true));
+        library.addBook(new Book("Преступление и наказание", "Фёдор Достоевский", 672, false));
+        library.addBook(new Book("Идиот", "Фёдор Достоевский", 640, true));
+
+        System.out.println("Общее количество страниц: " + library.getTotalPages());
+
+        System.out.println("\nКниги автора «Джордж Оруэлл»:");
+        for (Book b : library.findByAuthor("Джордж Оруэлл")) {
+            System.out.println("  " + b.describe());
+        }
+
+        System.out.println("\nНепрочитанные книги:");
+        for (Book b : library.getUnreadBooks()) {
+            System.out.println("  " + b.describe());
+        }
+    }
+}
